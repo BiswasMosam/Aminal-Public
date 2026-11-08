@@ -115,6 +115,7 @@ If you are considering me for a role and want to see the code or a live walkthro
 - [Engineering notes](docs/ENGINEERING-NOTES.md), the bugs worth keeping
 - [Roadmap](docs/ROADMAP.md), what is next and what is only an idea
 - [Project brief (PDF)](AMINAL-Project-Brief.pdf), two pages, for reading away from a browser
+- [Privacy](PRIVACY.md), what it does with the calendar it is allowed to change
 
 ## Contact
 
