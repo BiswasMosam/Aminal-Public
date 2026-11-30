@@ -1,6 +1,6 @@
 # What you can say
 
-125 commands, grouped. Every one of them is documented in the private user guide, and a test holds that guide and the real command table to the same set, so this list cannot quietly drift from what the program does.
+AMINAL has 219 commands. Every one of them is documented in the private user guide, and a test holds that guide and the real command table to the same set. The groups below were written when there were 125; the 94 added since are summarised by area at the end, one example each.
 
 Names in the examples are placeholders.
 
@@ -132,3 +132,20 @@ Every one of these is asked for out loud. The camera is not watching in the back
 | Anything else | Answered conversationally by the local model, which is never allowed to claim it did something |
 
 It also checks in on you. After an hour of silence it asks whether you are there, and locks the machine if nobody answers. Both are configurable, and both can be off.
+
+## Added since September, by area
+
+| Area | Say | It does |
+| --- | --- | --- |
+| Will it hold | "Aminal, will a 40 by 40 by 2 tube hold 150 kg over 2 metres?" | Beam formulas against published section tables: deflection, stress and a safety factor, with the assumptions said. Never advice for anything that carries a person |
+| Simulation | "Aminal, simulate a car braking from 60 km/h" | A short program run in a sandbox with no network and a time limit; every number spoken comes off its output |
+| The workshop | "Aminal, a plate with four 8 mm holes" | A 3D part, a flat pattern and a cut list in a viewer that turns and explodes |
+| The law | "Aminal, can my landlord cut off my water supply?" | Answered from the Acts' own text, with the section named, never from the model's memory |
+| Messages | "Aminal, tell her I'll be late" | A WhatsApp message, read back with the chat's own name before it is sent |
+| Guard it | "Aminal, security report" | Defender, new startup entries and listening ports, devices on the home network, the state of the servers |
+| Survive | "Aminal, damage report" | Fourteen parts checked, the dead ones restarted, and why the last run went down |
+| What happened | "Aminal, what happened last night?" | Windows' own record read back in order, the unusual first |
+| Copy, then say | "Aminal, what does this error mean?" | The text just copied, explained; read only when asked and kept nowhere |
+| A review | "Aminal, review my project" | Its tests run, its dependencies read, each finding with where it came from |
+| The record | "Aminal, what did you do in the last ten minutes?" | Every turn: how it was understood and what ran, never the words |
+

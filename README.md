@@ -24,9 +24,10 @@ It runs, daily, on one desktop: Windows 11, an RTX 4060, a webcam, two monitors.
 
 | | |
 | --- | --- |
-| Voice commands | **125**, every one of them documented |
-| Tests | **849**, green, about 24 seconds, standard library only |
-| Code | about **29,000** lines of Python across 72 modules, plus 10,000 lines of tests |
+| Voice commands | **219**, every one of them documented |
+| Tests | **2,339**, green, about 80 seconds, standard library only |
+| Its own recorded voice, sentences done right | **144 of 151** on the set every fix was made against, **30 of 50** on a held-out set scored once |
+| Code | about **75,000** lines of Python across 232 modules, plus 31,000 lines of tests |
 | Cloud services in the voice path | **none** |
 | Started | 20 July 2026, still being extended |
 
@@ -37,7 +38,7 @@ This is the part I would want a reader to take away, and it is a design decision
 | Job | What does it | Where it runs |
 | --- | --- | --- |
 | Hearing you | OpenAI Whisper | Your GPU |
-| Understanding you | llama3.2:3b through Ollama | Your GPU |
+| Understanding you | qwen3:4b-instruct through Ollama | Your GPU |
 | Looking at a screen or a photo | qwen2.5vl:3b through Ollama | Your GPU |
 | Speaking | Piper, a neural voice | Your CPU |
 | Remembering | SQLite files | Your disk |
@@ -81,9 +82,13 @@ Full versions in [docs/ENGINEERING-NOTES.md](docs/ENGINEERING-NOTES.md). Short v
 
 ## How I know it works
 
-849 tests, and the rule for them is that **every case comes from something that actually went wrong once**, where the log said one thing and a person expected another. That keeps a later fix from quietly undoing an earlier one. Nothing in the suite touches the real database, the microphone, the network or the model, so it is safe to run while the assistant itself is running.
+2,339 tests, and the rule for them is that **every case comes from something that actually went wrong once**, where the log said one thing and a person expected another. That keeps a later fix from quietly undoing an earlier one. Nothing in the suite touches the real database, the microphone, the network or the model, so it is safe to run while the assistant itself is running.
 
 The documentation is tested too. The user guide claims to list every command AMINAL has, and the command table is the only thing that really knows, so a test holds the two sets equal. A command cannot be added without being written up, and a command that was renamed cannot leave the guide promising a sentence that no longer does anything.
+
+**Tests are not the voice, so the voice is measured too.** I read sentences into the microphone, and each recording goes through Whisper and the real program, with what it would have done recorded instead of done. Two numbers, and they mean different things. On 151 sentences that every fix since has been made against, it does **144** right and **nothing harmful** (a harmful action is one that cannot be undone and was not asked for). On **50 new sentences, written and committed before a single one was recorded**, with music on, from across the room and in Hindi-English, and scored once: **30 of 50**, and two harmful attempts, both of which stop at a spoken question in the real program. The second number is the honest one. Most of the gap is hearing, not choosing: across the room it missed its own name on five of sixteen.
+
+**And the commands are counted by a witness.** A ledger gives every command a mark that only saying it aloud on the real machine can turn into "proven". Most of the 219 do not have one yet, and the list of those that do is short on purpose.
 
 Neither of those catches everything. A `NameError` once shipped past 835 green tests, because the tests drove the module and nothing drove the app. That is its own lesson and it is in the notes.
 
@@ -92,7 +97,8 @@ Neither of those catches everything. A `NameError` once shipped past 835 green t
 It is a personal project I use every day, not a product, and the honest list matters more than the feature list.
 
 - It runs on **one machine**. One GPU, one webcam, one set of monitors, one enrolled face and voice. Several thresholds were measured on this hardware and would need measuring again on yours.
-- Four capabilities have **never run in anger**: voice identification waits on enrolment, routine learning finds nothing in my log and is correct to, camera presence has never auto locked anything for real, and head turn detection has not been calibrated anywhere but this desk.
+- Three capabilities have **never run in anger**: routine learning finds nothing in my log and is correct to, camera presence has never auto locked anything for real, and head turn detection has not been calibrated anywhere but this desk.
+- **A recording of my own voice passes the voice check.** Strangers do not (0 of 20 protected commands from five other voices, with a speaker model and, when the camera is already on, my face), but there is no liveness check.
 - Apps that publish no accessibility tree, which is most games and some Electron apps, **cannot be worked by name** yet.
 - It is not packaged for anybody else to install. There is an `.exe` build, and it still expects the models, a particular Python, and a GPU.
 

@@ -16,7 +16,7 @@ How AMINAL is put together, at the level of what decides what. The code is priva
      understanding, 5 layers       the first layer that claims the
             |                      sentence wins
             |
-         an action                 one of 125, or a conversation
+         an action                 one of 219, or a conversation
             |
           say()                    the single hook every reply leaves through
           /     \
@@ -35,7 +35,7 @@ The order is load bearing. Almost every rule in it exists because the other orde
 2. **Pronouns and follow ups.** "Who sings it" becomes "who sings Kesariya" before anything else looks at the sentence.
 3. **Answers to its own questions.** A yes or a no belongs to whatever it just offered.
 4. **Shapes of sentences.** Teaching a phrase, then filing a standing order, then running a taught phrase, then splitting a compound request.
-5. **The command table, then memory, then the model.** 125 entries and 404 patterns, first match wins. Personal facts are answered from the knowledge base directly. The language model is reached only when nothing above claimed the sentence.
+5. **The command table, then memory, then the model.** 219 entries and 691 patterns, first match wins. Personal facts are answered from the knowledge base directly. The language model is reached only when nothing above claimed the sentence.
 
 Three of those orderings are worth the space:
 
@@ -98,4 +98,4 @@ Separately, anything irreversible is confirmed by name before it is pressed, shu
 
 ## Tests
 
-849 cases, about 24 seconds, nothing beyond the standard library. Nothing touches the real database, the microphone, the network or the model, so the suite runs while the assistant is running. Policy lives in classes that a test can drive with a fake camera and a fake clock, which is most of why the camera behaviour is testable at all.
+2,339 cases, about 80 seconds, nothing beyond the standard library. Nothing touches the real database, the microphone, the network or the model, so the suite runs while the assistant is running. Policy lives in classes that a test can drive with a fake camera and a fake clock, which is most of why the camera behaviour is testable at all.
