@@ -6,7 +6,7 @@
   Built from scratch by <b><a href="https://mosambiswas.com">Mosam Biswas</a></b> &nbsp;·&nbsp; Windows 11 &nbsp;·&nbsp; Python &nbsp;·&nbsp; one RTX 4060 &nbsp;·&nbsp; source private
 </p>
 
-AMINAL is a voice assistant for one Windows PC. The microphone stays open all day, and a sentence that starts with its name gets done: apps, windows, music, the TV, messages, the calendar, the camera, the desk pet, the phone. It hears with Whisper on the GPU, understands with a local model that code checks, speaks with Piper and remembers in SQLite. None of that leaves the machine.
+**AMINAL** stands for **Always-on Machine Intelligence, Native And Local**. It is a voice assistant for one Windows PC. The microphone stays open all day, and a sentence that starts with its name gets done: apps, windows, music, the TV, messages, the calendar, the camera, the desk pet, the phone. It hears with Whisper on the GPU, understands with a local model that code checks, speaks with Piper and remembers in SQLite. None of that leaves the machine.
 
 This repository is the public write up. An active project, started July 2026 and still being extended.
 
