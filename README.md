@@ -24,7 +24,7 @@ Real replies, from real runs.
 
 ## By the numbers
 
-| **219** | **2,339** | **144 of 151** | **30 of 50** | **183 ms** |
+| **251** | **3,973** | **144 of 151** | **30 of 50** | **183 ms** |
 |:---:|:---:|:---:|:---:|:---:|
 | commands it understands | tests, run before every push | his recorded sentences done right, nothing harmful | new sentences, scored once | to hear a sentence, median, on the GPU |
 
@@ -37,7 +37,7 @@ flowchart TD
     mic(["The microphone, open all day"]) --> ears["Whisper, on the GPU"]
     ears --> wake{"Did it start with the name?"}
     wake -- no --> quiet(["Stays quiet"])
-    wake -- yes --> table["The table: 219 commands in a hand-made order"]
+    wake -- yes --> table["The table: 251 commands in a hand-made order"]
     table -- "a command" --> gates
     table -- "nothing it knows" --> stored["Memory, answered from what is stored"]
     stored -- "not there" --> plan["The local model plans, and code checks every step"]

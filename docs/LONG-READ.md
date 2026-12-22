@@ -10,10 +10,10 @@ It runs, daily, on one desktop: Windows 11, an RTX 4060, a webcam, two monitors.
 
 | | |
 | --- | --- |
-| Voice commands | **219**, every one of them documented |
-| Tests | **2,339**, green, about 80 seconds, standard library only |
+| Voice commands | **251**, every one of them documented |
+| Tests | **3,973**, green, about eleven minutes, standard library only |
 | Its own recorded voice, sentences done right | **144 of 151** on the set every fix was made against, **30 of 50** on a held-out set scored once |
-| Code | about **75,000** lines of Python across 232 modules, plus 31,000 lines of tests |
+| Code | about **118,000** lines of Python across 359 modules, plus 49,000 lines of tests |
 | Cloud services in the voice path | **none** |
 | Started | 20 July 2026, still being extended |
 
@@ -68,13 +68,13 @@ Full versions in [ENGINEERING-NOTES.md](ENGINEERING-NOTES.md). Short versions he
 
 ## How I know it works
 
-2,339 tests, and the rule for them is that **every case comes from something that actually went wrong once**, where the log said one thing and a person expected another. That keeps a later fix from quietly undoing an earlier one. Nothing in the suite touches the real database, the microphone, the network or the model, so it is safe to run while the assistant itself is running.
+3,973 tests, and the rule for them is that **every case comes from something that actually went wrong once**, where the log said one thing and a person expected another. That keeps a later fix from quietly undoing an earlier one. Nothing in the suite touches the real database, the microphone, the network or the model, so it is safe to run while the assistant itself is running.
 
 The documentation is tested too. The user guide claims to list every command AMINAL has, and the command table is the only thing that really knows, so a test holds the two sets equal. A command cannot be added without being written up, and a command that was renamed cannot leave the guide promising a sentence that no longer does anything.
 
 **Tests are not the voice, so the voice is measured too.** I read sentences into the microphone, and each recording goes through Whisper and the real program, with what it would have done recorded instead of done. Two numbers, and they mean different things. On 151 sentences that every fix since has been made against, it does **144** right and **nothing harmful** (a harmful action is one that cannot be undone and was not asked for). On **50 new sentences, written and committed before a single one was recorded**, with music on, from across the room and in Hindi-English, and scored once: **30 of 50**, and two harmful attempts, both of which stop at a spoken question in the real program. The second number is the honest one. Most of the gap is hearing, not choosing: across the room it missed its own name on five of sixteen.
 
-**And the commands are counted by a witness.** A ledger gives every command a mark that only saying it aloud on the real machine can turn into "proven". Most of the 219 do not have one yet, and the list of those that do is short on purpose.
+**And the commands are counted by a witness.** A ledger gives every command a mark that only saying it aloud on the real machine can turn into "proven". Most of the 251 do not have one yet, and the list of those that do is short on purpose.
 
 Neither of those catches everything. A `NameError` once shipped past 835 green tests, because the tests drove the module and nothing drove the app. That is its own lesson and it is in the notes.
 
